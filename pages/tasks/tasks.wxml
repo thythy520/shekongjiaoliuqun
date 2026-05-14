@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">任务中心</text>
+    <text class="page-subtitle">选择适合你的社交冒险</text>
+  </view>
+
+  <view class="level-tabs">
+    <view class="tab-item {{activeLevel === 'beginner' ? 'active' : ''}}" bindtap="setLevel('beginner')">
+      <text class="tab-text">新手级</text>
+      <view class="tab-dot beginner"></view>
+    </view>
+    <view class="tab-item {{activeLevel === 'intermediate' ? 'active' : ''}}" bindtap="setLevel('intermediate')">
+      <text class="tab-text">进阶级</text>
+      <view class="tab-dot intermediate"></view>
+    </view>
+    <view class="tab-item {{activeLevel === 'challenge' ? 'active' : ''}}" bindtap="setLevel('challenge')">
+      <text class="tab-text">挑战级</text>
+      <view class="tab-dot challenge"></view>
+    </view>
+  </view>
+
+  <view class="task-list">
+    <view class="task-item card" wx:for="{{tasks}}" wx:key="id">
+      <view class="task-header">
+        <view class="task-tag {{levelClassMap[item.level]}}">{{item.level}}</view>
+        <text class="task-difficulty">{{item.difficulty}}</text>
+      </view>
+      <text class="task-title">{{item.title}}</text>
+      <text class="task-description">{{item.description}}</text>
+      <view class="task-meta">
+        <text class="meta-item">🏆 {{item.points}}积分</text>
+        <text class="meta-item">📊 已完成 {{item.completedCount}} 次</text>
+      </view>
+      <view class="task-action" bindtap="startTask(item)">
+        <text class="action-text">开始任务</text>
+        <text class="action-arrow">→</text>
+      </view>
+    </view>
+  </view>
+</view>

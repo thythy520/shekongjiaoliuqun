@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tasks/tasks",
+    "pages/checkin/checkin",
+    "pages/community/community",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationStyle": "custom",
+    "navigationBarBackgroundColor": "#FDF8F3",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#E8A87C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "\u9996\u9875",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/tasks/tasks",
+        "text": "\u4efb\u52a1",
+        "iconPath": "images/tab/task.png",
+        "selectedIconPath": "images/tab/task-active.png"
+      },
+      {
+        "pagePath": "pages/checkin/checkin",
+        "text": "\u6253\u5361",
+        "iconPath": "images/tab/checkin.png",
+        "selectedIconPath": "images/tab/checkin-active.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "\u793e\u533a",
+        "iconPath": "images/tab/community.png",
+        "selectedIconPath": "images/tab/community-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "\u6211\u7684",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
