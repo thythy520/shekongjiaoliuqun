@@ -1,0 +1,105 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">轻社区</text>
+    <text class="page-subtitle">匿名分享，互相打气</text>
+  </view>
+
+  <view class="community-intro card">
+    <text class="intro-icon">💝</text>
+    <text class="intro-title">这里是安全的空间</text>
+    <text class="intro-content">所有分享默认匿名，无好友推荐，无私聊入口。我们一起慢慢成长~</text>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">暖心瞬间</text>
+    <text class="section-count">{{posts.length}} 条暖心分享</text>
+  </view>
+
+  <view class="posts-list">
+    <view class="post-card card" wx:for="{{posts}}" wx:key="id">
+      <view class="post-header">
+        <view class="post-avatar">🌸</view>
+        <view class="post-meta">
+          <text class="post-author">{{item.isAnonymous ? '匿名用户' : '用户'}}</text>
+          <text class="post-date">{{item.date}}</text>
+        </view>
+        <view class="post-badge {{levelClassMap[item.level]}}">{{item.level}}</view>
+      </view>
+      <text class="post-content">{{item.content}}</text>
+      
+      <view class="comments-section" wx:if="{{item.comments && item.comments.length > 0}}">
+        <view class="comment-item" wx:for="{{item.comments}}" wx:key="id" wx:for-item="comment">
+          <text class="comment-author">{{comment.author}}：</text>
+          <text class="comment-content">{{comment.content}}</text>
+          <text class="comment-date">{{comment.date}}</text>
+        </view>
+      </view>
+
+      <view class="post-footer">
+        <view class="footer-item" bindtap="likePost" data-id="{{item.id}}">
+          <text class="footer-icon">{{item.liked ? '❤️' : '♡'}}</text>
+          <text class="footer-text">{{item.likes}}</text>
+        </view>
+        <view class="footer-item" bindtap="showComment" data-id="{{item.id}}">
+          <text class="footer-icon">💬</text>
+          <text class="footer-text">评论 {{item.comments ? item.comments.length : 0}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="compose-btn" bindtap="showCompose">
+    <text class="compose-icon">✏️</text>
+    <text class="compose-text">分享你的暖心瞬间</text>
+  </view>
+
+  <!-- 发布弹窗 -->
+  <view class="modal-mask" wx:if="{{showPublishModal}}" bindtap="closeModal"></view>
+  <view class="modal-container" wx:if="{{showPublishModal}}">
+    <view class="modal-header">
+      <text class="modal-title">分享暖心瞬间</text>
+      <view class="modal-close" bindtap="closeModal">✕</view>
+    </view>
+    <view class="modal-body">
+      <textarea class="publish-textarea" placeholder="写下你的社交冒险故事..." value="{{publishContent}}" bindinput="onPublishInput"></textarea>
+      <view class="publish-options">
+        <view class="option-item">
+          <text>匿名发布</text>
+          <switch checked="{{publishAnonymous}}" bindchange="onPublishAnonymousChange" color="#E8A87C"/>
+        </view>
+        <view class="option-item">
+          <text>任务等级</text>
+          <picker mode="selector" range="{{['新手级','进阶级','挑战级']}}" value="{{publishLevel}}" bindchange="onPublishLevelChange">
+            <view class="picker">{{publishLevel}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="modal-btn cancel" bindtap="closeModal">取消</view>
+      <view class="modal-btn confirm" bindtap="submitPublish">发布</view>
+    </view>
+  </view>
+
+  <!-- 评论弹窗 -->
+  <view class="modal-mask" wx:if="{{showCommentModal}}" bindtap="closeCommentModal"></view>
+  <view class="modal-container" wx:if="{{showCommentModal}}">
+    <view class="modal-header">
+      <text class="modal-title">发表评论</text>
+      <view class="modal-close" bindtap="closeCommentModal">✕</view>
+    </view>
+    <view class="modal-body">
+      <textarea class="publish-textarea" placeholder="写下你的鼓励或想法..." value="{{commentContent}}" bindinput="onCommentInput"></textarea>
+      <view class="publish-options">
+        <view class="option-item">
+          <text>匿名评论</text>
+          <switch checked="{{commentAnonymous}}" bindchange="onCommentAnonymousChange" color="#E8A87C"/>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="modal-btn cancel" bindtap="closeCommentModal">取消</view>
+      <view class="modal-btn confirm" bindtap="submitComment">发表评论</view>
+    </view>
+  </view>
+</view>

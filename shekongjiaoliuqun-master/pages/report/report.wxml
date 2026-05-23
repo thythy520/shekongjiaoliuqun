@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="back-btn" bindtap="goBack">← 返回</view>
+
+  <view class="summary-card card">
+    <text class="summary-title">📊 本周社交肌肉报告</text>
+    <view class="summary-stats">
+      <view><text class="num">{{totalTasks}}</text><text>总完成任务</text></view>
+      <view><text class="num">{{consecutiveDays}}</text><text>连续打卡</text></view>
+      <view><text class="num">{{totalPoints}}</text><text>总积分</text></view>
+    </view>
+  </view>
+
+  <view class="chart-card card">
+    <text class="chart-title">最近7天打卡日历</text>
+    <view class="bar-chart">
+      <block wx:for="{{weeklyCounts}}" wx:key="index">
+        <view class="bar-item">
+          <view class="bar" style="height: {{item * 100}}%;"></view>
+          <text class="bar-label">{{weekLabels[index]}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="encourage-text">🎉 社交像肌肉，每天练一点，进步看得见！</view>
+</view>

@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">成长打卡</text>
+    <text class="page-subtitle">记录你的社交肌肉成长</text>
+  </view>
+
+  <view class="checkin-card card">
+    <view class="checkin-header">
+      <text class="checkin-title">今日打卡</text>
+      <text class="checkin-date">{{todayDate}}</text>
+    </view>
+    <view class="checkin-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalTasks}}</text>
+        <text class="stat-label">累计完成</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.consecutiveDays}}</text>
+        <text class="stat-label">连续打卡</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalPoints}}</text>
+        <text class="stat-label">累计积分</text>
+      </view>
+    </view>
+    <view class="checkin-form">
+      <text class="form-label">今日任务完成情况</text>
+      <textarea class="form-textarea" placeholder="记录一下今天的社交冒险吧，可以匿名哦~" value="{{checkinContent}}" bindinput="onInput"></textarea>
+      <view class="upload-area">
+        <view class="upload-btn" bindtap="chooseImage">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">上传照片（可选）</text>
+        </view>
+        <view class="upload-preview" wx:if="{{imagePath}}">
+          <image src="{{imagePath}}" mode="aspectFill" class="preview-img"></image>
+        </view>
+      </view>
+      <view class="privacy-toggle">
+        <text class="toggle-label">匿名打卡</text>
+        <switch class="toggle-switch" checked="{{isAnonymous}}" bindchange="onPrivacyChange" color="#E8A87C"/>
+      </view>
+      <view class="submit-btn btn-primary" bindtap="submitCheckin">
+        <text class="btn-text">完成打卡</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-section">
+    <text class="section-title">最近打卡记录</text>
+    <view class="history-list">
+      <view class="history-item card" wx:for="{{history}}" wx:key="id">
+        <view class="history-header">
+          <text class="history-date">{{item.date}}</text>
+          <text class="history-badge">{{item.level}}</text>
+        </view>
+        <text class="history-content">{{item.content}}</text>
+        <view class="history-meta">
+          <text class="meta-item">+{{item.points}}积分</text>
+          <text class="meta-item" wx:if="{{item.isAnonymous}}">匿名</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
