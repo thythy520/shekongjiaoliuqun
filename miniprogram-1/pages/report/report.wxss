@@ -1,0 +1,74 @@
+page {
+  background-color: #FDF8F3;
+}
+.container {
+  background: #FDF8F3;
+  min-height: 100vh;
+  padding: 20rpx 32rpx 100rpx;
+  box-sizing: border-box;
+}
+.back-btn {
+  display: inline-block;
+  font-size: 32rpx;
+  color: #E8A87C;
+  padding: 10rpx 0;
+  margin-bottom: 20rpx;
+}
+.summary-card, .chart-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+.summary-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+.summary-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20rpx;
+  text-align: center;
+}
+.summary-stats .num {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #E8A87C;
+  display: block;
+}
+.chart-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 240rpx;
+  margin-top: 20rpx;
+}
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 12%;
+}
+.bar {
+  width: 40rpx;
+  background: linear-gradient(0deg, #E8A87C, #C38D9E);
+  border-radius: 8rpx;
+  min-height: 4rpx;
+}
+.bar-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+.encourage-text {
+  text-align: center;
+  font-size: 28rpx;
+  color: #E8A87C;
+  margin-top: 40rpx;
+}
